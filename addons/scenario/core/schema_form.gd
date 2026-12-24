@@ -148,6 +148,24 @@ static func initial_values(fields: Array, presets: Dictionary = {}) -> Dictionar
 	return values
 
 
+## The value a number typed in a box stands for, null when it is no number.
+static func typed_number(text: String, integer: bool) -> Variant:
+	if not text.strip_edges().is_valid_float():
+		return null
+	return int(text) if integer else text.to_float()
+
+
+## What the box of a text or number field must read to show value. text, what it
+## reads now, is kept when it already stands for value ("1." or "-" half typed).
+static func box_text(field: Dictionary, value: Variant, text: String) -> String:
+	if not field["type"] in ["number", "integer"]:
+		return "" if value == null else str(value)
+	var held: Variant = null if value == null else float(value)
+	if typed_number(text, field["type"] == "integer") == held:
+		return text
+	return "" if held == null else number_text(held)
+
+
 ## Problems that block a price check, as short sentences. Empty means valid.
 static func validate(fields: Array, values: Dictionary) -> PackedStringArray:
 	var problems: PackedStringArray = []
