@@ -609,7 +609,7 @@ func _widget_for(field: Dictionary) -> Control:
 				var line := LineEdit.new()
 				line.placeholder_text = "random" if name.to_lower().contains("seed") else "default"
 				line.text_changed.connect(func(t: String) -> void:
-					controller.set_value(name, null if not t.strip_edges().is_valid_float() else (int(t) if field["type"] == "integer" else t.to_float())))
+					controller.set_value(name, Form.typed_number(t, field["type"] == "integer")))
 				return line
 			var spin := SpinBox.new()
 			spin.step = 1.0 if field["type"] == "integer" else (float(field["step"]) if field["step"] != null else 0.01)
@@ -668,8 +668,12 @@ func _sync_field_values() -> void:
 			"boolean":
 				widget.set_pressed_no_signal(Form.truthy(value))
 			"number", "integer":
-				if widget is SpinBox and value != null and widget.value != float(value):
+				if widget is LineEdit:
+					_show_in_box(widget, field, value)
+				elif value != null and widget.value != float(value):
 					widget.set_value_no_signal(float(value))
+			"text":
+				_show_in_box(widget, field, value)
 			"multi":
 				for box in widget.get_children():
 					box.set_pressed_no_signal(value is Array and box.get_meta("option") in value)
@@ -683,6 +687,13 @@ func _sync_field_values() -> void:
 					status.text = "Reference ready"
 				else:
 					status.text = "None"
+
+
+## Defaults and Re-run values reach the box; typing is left alone.
+static func _show_in_box(box: LineEdit, field: Dictionary, value: Variant) -> void:
+	var shown := Form.box_text(field, value, box.text)
+	if box.text != shown:  # setting the same text would move the caret
+		box.text = shown
 
 
 static func _multi_values(flow: Node) -> Array:
