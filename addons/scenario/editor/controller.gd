@@ -617,8 +617,7 @@ func picked_model() -> String:
 	return str(trained.get("id", model_id))
 
 
-## The quote is bound to the project too: a price checked in one project is
-## never spent in another.
+## Bound to the project too: a price checked in one is never spent in another.
 func fingerprint() -> String:
 	return Quote.fingerprint(model_id, payload(), client.session.project_id if is_oauth() else "")
 
@@ -702,6 +701,8 @@ func generate(confirmed: bool = false) -> Dictionary:
 	var fp := fingerprint()
 	var quote := quotes.usable(fp, _now())
 	if quote.is_empty() or price_state != PRICE_READY:
+		if price_state == PRICE_READY:
+			schedule_estimate()  # an expired price still reads as ready: check it again
 		return {"ok": false, "message": "Wait for the price check to finish."}
 	if _blocked():
 		return {"ok": false, "message": "This exact request may already be running."}
@@ -797,8 +798,7 @@ func rerun(local_id: String) -> void:
 	changed.emit()
 
 
-## Looks for unknown requests on Scenario and links the ones that match, each
-## in the project it was sent to.
+## Links unknown requests to their jobs on Scenario, each in its own project.
 func check_unresolved() -> void:
 	if ledger.unresolved().is_empty() or not is_connected_account():
 		return

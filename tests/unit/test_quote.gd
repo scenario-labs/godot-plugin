@@ -45,3 +45,23 @@ func test_stale_quote_expires() -> void:
 	book.store("fp", 2.0, 0.0, 0.0)
 	assert_eq(book.usable("fp", Quote.MAX_AGE_S + 1.0), {})
 	assert_eq(book.consume("fp", Quote.MAX_AGE_S + 1.0), {})
+
+
+func test_generate_on_an_expired_price_checks_it_again() -> void:
+	# Loaded here, not preloaded: the controller pulls in editor scripts.
+	var controller: Node = autofree(load("res://addons/scenario/editor/controller.gd").new())
+	controller.client = load("res://addons/scenario/core/mcp_client.gd").new(null, "api_test", "secret")
+	controller.ledger = load("res://addons/scenario/core/job_ledger.gd").new()
+	controller.model_id = "model_test"
+	controller.fields = load("res://addons/scenario/core/schema_form.gd").fields_from_schema(
+		{"parameters": [{"name": "prompt", "type": "string"}]})
+	controller.values = {"prompt": "chest"}
+	var checked_at := Time.get_unix_time_from_system() - Quote.MAX_AGE_S - 1.0
+	controller.quotes.store(controller.fingerprint(), 2.0, 0.0, checked_at)
+	controller.price_state = controller.PRICE_READY
+	watch_signals(controller)
+	var result: Dictionary = await controller.generate()
+	assert_false(result["ok"], "an expired price sends nothing")
+	assert_eq(controller.price_state, controller.PRICE_CHECKING, "the price is asked again")
+	assert_signal_emitted(controller, "changed", "the dock redraws the button")
+	assert_eq(controller.ledger.jobs, [])
