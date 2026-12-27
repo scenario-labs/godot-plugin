@@ -15,8 +15,9 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 TARGET_ALLOWED = {"project.yml": "d2b51f53828ac03af71451bd630f20d2ec8c37b22273b424e8291cd4472c9bc7"}
 # The only actions a pull_request_target workflow may use: no local action, no checkout.
 TARGET_ACTIONS = {"actions/create-github-app-token"}
-# The free contract check runs on pull requests that change core/; forks get no secrets.
-SECRETS_ON_PR_ALLOWED = {"contract.yml"}
+# The free contract check runs on pull requests that change core/; the link check sends
+# www.scenario.com the header that passes its firewall. Forks get no secrets.
+SECRETS_ON_PR_ALLOWED = {"contract.yml", "links.yml"}
 PR_EVENTS = {"pull_request", "pull_request_target"}
 # ci-ok, the one required check: it fails unless every job it needs succeeded.
 CI_OK = {

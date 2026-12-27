@@ -130,7 +130,7 @@ scheduled run opens or updates one Task issue per check
 | --- | --- | --- |
 | `contract.yml` | weekly, PRs changing `core/` | `tools/contract_check.py`, 0 CU (test key secrets) |
 | `godot-os.yml` | weekly | tests and zip check on Linux, macOS, Windows, the .NET build (Linux), and the newest Godot build |
-| `links.yml` | weekly, docs PRs | links in Markdown (except the generated `CHANGELOG.md`) |
+| `links.yml` | weekly, docs PRs | links in Markdown (except the generated `CHANGELOG.md`); `LANDING_FIREWALL_CHALLENGE` secret for www.scenario.com |
 | `dock.yml` | UI PRs | dock screenshot as an artifact |
 | `scorecard.yml` | weekly, `main` | OpenSSF Scorecard |
 | `smoke.yml` | manual | PAID `tools/smoke.py`, `smoke` environment with its own `SCENARIO_TEST_*` secrets, reviewer approval and a 200 CU cap per run (no total cap in CI) |
