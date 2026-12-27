@@ -22,7 +22,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-Generate images, 3D models, PBR materials, skyboxes and sound effects with [Scenario](https://scenario.com) from a dock inside the Godot editor. You see the exact price in Creative Units (CU) before you spend, and the result lands in the open scene as a native Godot asset.
+Generate images, 3D models, PBR materials, skyboxes and sound effects with [Scenario](https://www.scenario.com) from a dock inside the Godot editor. You see the exact price in Creative Units (CU) before you spend, and the result lands in the open scene as a native Godot asset.
 
 ![A Godot scene made with the plugin: its sky, cobblestone floor, barrel, lantern and treasure chest were all generated from the Scenario dock](docs/images/hero.jpg)
 
