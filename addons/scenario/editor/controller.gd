@@ -933,7 +933,7 @@ func load_recommendations() -> void:
 	if not result["ok"]:
 		notified.emit(result["error"]["message"], "error")
 		return
-	recommended[lane_id] = Lanes.recommended(result["value"])
+	recommended[lane["id"]] = Lanes.recommended(result["value"])  # asked for: another lane may show by now
 	notified.emit("Added Scenario's recommendations for this prompt.", "info")
 	changed.emit()
 
