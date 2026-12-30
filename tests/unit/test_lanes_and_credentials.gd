@@ -277,3 +277,19 @@ func test_signed_in_messages() -> void:
 	assert_string_contains(Errors.message_for(Errors.AUTH, "", true), "Sign in again")
 	assert_string_contains(Errors.message_for(Errors.AUTH), "API key")
 	assert_string_contains(Errors.message_for(Errors.QUOTA, "", true), "Creative Units")
+
+
+func test_recommendations_stay_on_the_lane_they_were_asked_for() -> void:
+	# Loaded here, not preloaded: the controller pulls in editor scripts.
+	var controller: Node = autofree(load("res://addons/scenario/editor/controller.gd").new())
+	var fake: RefCounted = load("res://tests/support/fake_transport.gd").new()
+	controller.client = load("res://addons/scenario/core/mcp_client.gd").new(fake, "api_test", "secret")
+	fake.replies.append(fake.tool_result({"ranked": [{"model_id": "model_picked", "name": "Picked"}]}))
+	# The person opens the 3D lane while Scenario is still choosing image models.
+	fake.on_request = func(payload: Dictionary) -> void:
+		if payload.get("method") == "tools/call":
+			controller.lane_id = "model3d"
+	controller.lane_id = "image"
+	await controller.load_recommendations()
+	assert_false(controller.recommended.has("model3d"), "no image model on the 3D lane")
+	assert_eq(controller.recommended.get("image", []).map(func(m: Dictionary) -> String: return m["id"]), ["model_picked"])
