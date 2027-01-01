@@ -46,6 +46,7 @@ What the dock writes:
 - **Materials and skies**: a `.tres` beside their textures.
 - **Provenance**: one `<first file, without extension>.scenario.json` per import. Search
   `assets[].path` for the file you are asked about. Commit it with the assets.
+  - It lists downloaded files only. For a material or sky `.tres`, search for a texture it uses.
   - A job sent from the dock has `job_id`, `model_id`, `prompt`, `parameters`, `quoted_cu` and
     `charged_cu`.
   - A History import has no `parameters` and a `quoted_cu` of 0: read the settings with `job_get`
@@ -97,6 +98,8 @@ Sign in with Scenario session.
 2. **Generate** with hosted MCP. Price it with `dry_run` first and wait for the person's yes. A
    budget the person already approved for this task is that yes, while the quote fits it.
    Unattended, run only inside a CU budget the task states, else report the quote and stop.
+   - If the `dry_run` returns a job id, stop: a paid run may have started. Report the id and check
+     it with `job_get` before any other call.
    - If `model_run` times out or returns no job id, look for the job with `jobs_list` before sending
      it again: it may have run and been charged.
 3. **Get a format the dock takes**: PNG, JPG or WebP for images; WAV, MP3 or OGG for sound. It asks
@@ -187,8 +190,8 @@ Use this when the editor is closed. It needs no plugin.
    their ids with `teams_list` and `projects_list`.
 2. The result must be a material, so take a model of the Material lane in the project's `lanes.gd`:
    `model_patina-material`. `model_schema_get`, with both ids, gives its parameters.
-3. `model_run` with `dry_run: true`, both ids and the prompt "mossy cobblestone, damp, top-down".
-   Tell the person the cost in CU and wait for their yes.
+3. `model_run` with `dry_run: true`, both ids and the prompt "mossy cobblestone, damp, top-down". It
+   must return a price and no job id. Tell the person the cost in CU and wait for their yes.
 4. `model_run` without `dry_run`, then `jobs_wait` until no job is pending. Keep the `job_id` and
    `cuCost`, the CU charged.
 5. Tell the person: "Select the floor mesh. In the Scenario dock, open **History**, press
