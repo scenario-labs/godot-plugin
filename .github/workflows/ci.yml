@@ -110,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - name: Shared agent skills are valid and linked for Claude Code
+      - name: Agent skills are valid, and the shared ones linked for Claude Code
         run: make agents
 
   # The one check the main rulesets require from this workflow, so jobs can be

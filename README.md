@@ -120,6 +120,16 @@ python3 tools/contract_check.py      # free: every listed model loads and prices
 python3 tools/smoke.py               # PAID: one run per lane, ledger in tests/smoke/LEDGER.md
 ```
 
+## Agent skill
+
+`skills/scenario-godot/` teaches a coding agent to work with a project that uses this plugin: install it, hand generated results to the open editor through Library and History, and read what the dock wrote. Install it with the skills CLI:
+
+```sh
+npx skills add scenario-labs/godot-plugin --skill scenario-godot
+```
+
+Generating stays with the [Scenario MCP server](https://mcp.scenario.com) and the [Scenario skills](https://github.com/scenario-labs/skills).
+
 ## Support
 
 [SUPPORT.md](SUPPORT.md) says where to look and whom to ask: the [issue chooser](https://github.com/scenario-labs/godot-plugin/issues/new/choose) for bugs and change requests, support@scenario.com or Scenario's in-app support for account, billing and API-key questions. Never post your API key or secret in a public issue. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
