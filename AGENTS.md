@@ -105,7 +105,7 @@ make toolkit   # the pinned toolkit into .toolkit/; addons/agentkit must match i
 make test      # GUT unit tests and the headless editor test (fake backend, 0 CU)
 make zip       # release zip, then a clean install into a blank project
 make lint      # gdlint, ruff on tools, no em dashes, actions pinned by SHA (needs uv)
-make agents    # shared agent skills valid and linked (needs uv)
+make agents    # published and shared agent skills valid, shared ones linked (needs uv)
 make archive   # the source archive holds addons/scenario alone
 ```
 
@@ -145,6 +145,11 @@ scheduled run opens or updates one Task issue per check
   `python3 tools/toolkit.py sync` and `make test`.
 - `.agents/skills/` holds skills shared by every Scenario repository
   (`skills-lock.json`); change them upstream. `.claude/skills/` links to them.
+- `skills/scenario-godot/` is the published skill, read by agents that use the
+  plugin. A change to what it states (lanes, file names, job states, settings,
+  install) updates it in the same PR. It follows the authoring rules in
+  [scenario-labs/skills](https://github.com/scenario-labs/skills/blob/main/AGENTS.md),
+  and no release holds it.
 - No em dashes, in code, docs, commit messages and PR titles.
 - This repository is public: no credentials, session IDs, personal paths,
   account or project records, or spend anecdotes in code, docs, commits or PRs.

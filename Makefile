@@ -62,9 +62,11 @@ lint:
 	uvx ruff@0.16.10 check tools
 	python3 tools/check_rules.py
 
-# Shared agent skills: valid per the Agent Skills spec, and linked for Claude Code. Requires uv.
+# Agent skills: the published ones in skills/ and the shared ones in .agents/skills/ are valid per the
+# Agent Skills spec; the shared ones are linked for Claude Code. Requires uv.
 SKILLS_REF := git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379\#subdirectory=skills-ref
 agents:
+	@for d in skills/*/; do uvx --from "$(SKILLS_REF)" skills-ref validate "$$d" || exit 1; done
 	@for d in .agents/skills/*/; do n=$$(basename "$$d"); \
 		uvx --from "$(SKILLS_REF)" skills-ref validate "$$d" || exit 1; \
 		[ "$$(readlink ".claude/skills/$$n")" = "../../.agents/skills/$$n" ] || { echo ".claude/skills/$$n must link to ../../.agents/skills/$$n"; exit 1; }; \
