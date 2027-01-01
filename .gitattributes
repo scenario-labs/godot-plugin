@@ -1,9 +1,12 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
 
-# Recorded payloads and images are bytes, never text.
+# Recorded payloads, images and fonts are bytes, never text.
 *.bin binary
+*.fnt binary
+*.jpg binary
 *.png binary
+*.ttf binary
 *.zip binary
 
 # The source archive (GitHub's "Source code" downloads, and what the Godot Asset
