@@ -22,7 +22,7 @@ With an API key instead: press **Use an API key instead**, paste a key (`api_...
 6. Wait for the price. The button reads `Checking price...`, then `Generate  ·  N CU`. A red line under the form explains anything that blocks it (a missing field, a failed price check); after a failed check the button reads **Check price** and tries again.
 7. Press **Generate**. Above the confirmation threshold (100 CU by default) a dialog asks first.
 
-The price is checked again after each change, so the button always shows what this exact request costs. One press sends one request; the next one needs a fresh price, which the dock fetches by itself.
+The price is checked again after each change, so the button always shows what this exact request costs. One press sends one request; the next one needs a fresh price, which the dock fetches by itself. A price lasts ten minutes: pressing on an older one sends nothing and checks it again.
 
 ## 3. Lanes
 
