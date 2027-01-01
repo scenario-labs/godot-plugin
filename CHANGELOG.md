@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.1](https://github.com/scenario-labs/godot-plugin/compare/godot-plugin-v0.3.0...godot-plugin-v0.3.1) (2027-01-01)
+
+
+### Documentation
+
+* **agents:** add the scenario-godot skill ([#108](https://github.com/scenario-labs/godot-plugin/issues/108)) ([347705b](https://github.com/scenario-labs/godot-plugin/commit/347705b4ffb1b49577d1d0abab1fed5efc5fcb34))
+
+
+### Continuous Integration
+
+* **ci:** let the link check through the site's firewall ([#101](https://github.com/scenario-labs/godot-plugin/issues/101)) ([85384fb](https://github.com/scenario-labs/godot-plugin/commit/85384fbe52c1ff81756ebfcfbb61a7cb05b3d006))
+
 ## [0.3.0](https://github.com/scenario-labs/godot-plugin/compare/godot-plugin-v0.2.1...godot-plugin-v0.3.0) (2026-11-20)
 
 
