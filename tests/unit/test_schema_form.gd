@@ -142,3 +142,19 @@ func test_truthy_accepts_what_schemas_send() -> void:
 	values["prompt"] = "coin"
 	values["loop"] = "true"
 	assert_eq(Form.payload(fields, values).get("loop"), true)
+
+
+func test_text_and_number_boxes_show_the_value_that_is_sent() -> void:
+	var fields := _by_name(Form.fields_from_schema({"parameters": [
+		{"name": "negativePrompt", "type": "string", "default": "music"},
+		{"name": "offset", "type": "number"},
+		{"name": "seed", "type": "integer"},
+	]}))
+	# A box just built is empty: a default or a Re-run value must appear in it.
+	assert_eq(Form.box_text(fields["negativePrompt"], "music", ""), "music")
+	assert_eq(Form.box_text(fields["offset"], 0.5, ""), "0.5")
+	assert_eq(Form.box_text(fields["seed"], 42.0, ""), "42", "read back from the job list as a float")
+	assert_eq(Form.box_text(fields["seed"], null, "7"), "")
+	# What is being typed already stands for the value: it is left as it is.
+	for typed in ["", "-", "1.", "0.50"]:
+		assert_eq(Form.box_text(fields["offset"], Form.typed_number(typed, false), typed), typed)
